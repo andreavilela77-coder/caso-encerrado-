@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caso Encerrado — Acesso</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 30%, #2a2420 0%, #121010 70%);
+    font-family: Georgia, "Times New Roman", serif; color: #2b2118; padding: 20px;
+  }
+  .ficha {
+    width: 100%; max-width: 420px; background: #efe4cc; border-radius: 6px;
+    padding: 32px 28px 28px; position: relative;
+    box-shadow: 0 20px 50px rgba(0,0,0,.6);
+    transform: rotate(-1deg);
+  }
+  .carimbo {
+    position: absolute; top: 18px; right: 18px; border: 3px solid #a4161a; color: #a4161a;
+    padding: 4px 10px; font: bold 13px/1 "Courier New", monospace; letter-spacing: 2px;
+    transform: rotate(8deg); opacity: .85;
+  }
+  .rotulo { font: 12px "Courier New", monospace; letter-spacing: 3px; color: #7a6650; }
+  h1 { margin: 6px 0 4px; font-size: 32px; letter-spacing: 1px; }
+  p { margin: 0 0 22px; line-height: 1.5; color: #4a3b2d; }
+  label { display: block; font: bold 13px "Courier New", monospace; margin-bottom: 8px; }
+  input {
+    width: 100%; padding: 14px; font: 20px "Courier New", monospace; letter-spacing: 2px;
+    text-transform: uppercase; border: 2px solid #2b2118; background: #fffaf0; border-radius: 4px;
+  }
+  input:focus { outline: 3px solid #a4161a55; }
+  button {
+    margin-top: 14px; width: 100%; padding: 14px; font: bold 17px Georgia, serif;
+    background: #2b2118; color: #efe4cc; border: 0; border-radius: 4px; cursor: pointer;
+  }
+  button:hover { background: #a4161a; }
+  .erro {
+    display: none; margin-bottom: 18px; padding: 10px 12px; background: #a4161a; color: #fff;
+    border-radius: 4px; font-size: 15px; line-height: 1.4;
+  }
+  .ajuda { margin: 18px 0 0; font-size: 14px; color: #7a6650; }
+</style>
+</head>
+<body>
+  <main class="ficha">
+    <div class="carimbo">CONFIDENCIAL</div>
+    <div class="rotulo">ARQUIVO POLICIAL</div>
+    <h1>Caso Encerrado</h1>
+    <p>Para abrir os arquivos da investigação, digite o código de acesso que você recebeu na compra.</p>
+
+    <div class="erro" id="erro"></div>
+
+    <form id="form">
+      <label for="codigo">CÓDIGO DE ACESSO</label>
+      <input id="codigo" autocomplete="off" autocapitalize="characters" spellcheck="false"
+             placeholder="EX.: MARIA-7K2Q" required>
+      <button type="submit">Abrir o caso</button>
+    </form>
+
+    <p class="ajuda">Não tem um código? Fale com a vendedora pelo Instagram.</p>
+  </main>
+
+<script>
+  var erro = new URLSearchParams(location.search).get('erro');
+  var caixa = document.getElementById('erro');
+  if (erro === 'invalido') {
+    caixa.textContent = 'Código não encontrado. Confira as letras e os números e tente de novo.';
+    caixa.style.display = 'block';
+  } else if (erro === 'bloqueado') {
+    caixa.textContent = 'Este código não está mais ativo. Fale com a vendedora para receber um novo.';
+    caixa.style.display = 'block';
+  }
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = document.getElementById('codigo').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+    if (c) location.href = '/?c=' + encodeURIComponent(c);
+  });
+</script>
+</body>
+</html>
